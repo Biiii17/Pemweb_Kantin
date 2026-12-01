@@ -11,11 +11,10 @@ const { HttpError, wrap } = require('../utils/helper');
 
 const SECRET = process.env.JWT_SECRET;
 if (!SECRET || SECRET.length < 32 || SECRET.startsWith('GANTI_')) {
-  console.error(
-    '\n[KANSA] JWT_SECRET belum diisi dengan benar di file .env (minimal 32 karakter acak).\n' +
-      "        Buat dengan: node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"\n",
+  throw new Error(
+    '[KANSA] JWT_SECRET belum diatur (minimal 32 karakter acak). Buat dengan: ' +
+      `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`,
   );
-  process.exit(1);
 }
 
 const NAMA_COOKIE = 'kansa_token';

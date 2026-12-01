@@ -133,3 +133,28 @@ Belum termasuk (belum ditentukan di PRD): pembatalan pesanan, laporan keluhan ke
 - Pasang di belakang HTTPS lalu set `COOKIE_SECURE=true`.
 - Jika memakai reverse proxy (Nginx), matikan buffering untuk `/api/events` agar real-time lancar (`proxy_buffering off;`).
 - Jika koneksi real-time terputus, browser menyambung ulang otomatis dan menyinkronkan status terakhir (ditambah pengecekan cadangan tiap 10 detik).
+
+## 8. Deploy ke Vercel
+
+Proyek ini memakai Express untuk API dan menyimpan frontend di `public/`. Vercel mengenali
+`server.js` sebagai aplikasi Express dan menyajikan isi `public/` sebagai aset statis; tidak perlu
+menambahkan `vercel.json` untuk struktur proyek ini. Handler Express diekspor dari `server.js`,
+sedangkan pemeriksaan database dan `app.listen()` hanya berjalan saat `npm start` di lokal.
+
+1. Import repository ke Vercel dengan **Root Directory** di folder proyek ini.
+2. Tambahkan environment variables pada Vercel (atur untuk Production dan Preview):
+   - `DATABASE_URL`: URL PostgreSQL yang dapat diakses dari Vercel. Gunakan URL pooler dari penyedia
+     database bila tersedia, dan pastikan koneksinya memakai SSL.
+   - `JWT_SECRET`: rahasia acak minimal 32 karakter; jangan gunakan nilai contoh dari `.env.example`.
+   - `COOKIE_SECURE`: `true` (website dilayani melalui HTTPS).
+   - `EMAIL_DOMAIN`: opsional; default `unesa.ac.id`.
+3. Buat tabel pada database hosted dengan menjalankan `db/schema.sql` melalui SQL editor penyedia
+   database, atau jalankan `npm run db:init` dari komputer lokal dengan `DATABASE_URL` sementara
+   diarahkan ke database tersebut. Buat akun admin dengan `npm run buat-admin` ke database yang sama.
+4. Deploy. Jangan mengunggah `.env` atau memasukkan rahasia ke repository.
+
+Vercel Functions tidak menyediakan penyimpanan file lokal yang persisten. Fitur foto yang sekarang
+menyimpan berkas di `uploads/` perlu dipindahkan ke object storage (misalnya Vercel Blob atau S3)
+agar unggahan dan foto tetap tersedia setelah function berganti instance. SSE saat ini memakai
+memori proses; notifikasi lintas instance tidak dijamin, meskipun halaman memiliki sinkronisasi
+cadangan berkala. Untuk kebutuhan realtime yang konsisten, gunakan layanan pub/sub bersama.

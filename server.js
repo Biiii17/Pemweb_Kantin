@@ -64,7 +64,7 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
-(async () => {
+async function start() {
   try {
     await pool.query('SELECT 1');
     const { rows } = await pool
@@ -84,4 +84,8 @@ const PORT = parseInt(process.env.PORT || '3000', 10);
     process.exit(1);
   }
   app.listen(PORT, () => console.log(`KANSA berjalan di http://localhost:${PORT}`));
-})();
+}
+
+module.exports = app;
+
+if (require.main === module) start();
