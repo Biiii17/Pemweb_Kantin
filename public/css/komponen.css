@@ -1,0 +1,256 @@
+/* KOMPONEN — tombol, form, kartu, badge, tabel, modal, toast. Dipakai di banyak halaman. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 600;
+  background: var(--blue);
+  color: #fff;
+  transition: 0.15s;
+  text-align: center;
+}
+.btn:hover {
+  background: var(--blue-d);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn.block {
+  display: flex;
+  width: 100%;
+}
+.btn.outline {
+  background: #fff;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.btn.outline:hover {
+  background: var(--soft);
+}
+.btn.yellow {
+  background: var(--yellow);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 1rem 2.4rem;
+  font-weight: 700;
+}
+.btn.yellow:hover {
+  background: #e8d500;
+}
+.btn.green {
+  background: var(--green);
+}
+.btn.green:hover {
+  background: #15803d;
+}
+.btn.danger {
+  background: #fff;
+  color: var(--red);
+  border-color: #fecaca;
+}
+.btn.danger:hover {
+  background: var(--red-bg);
+}
+.btn.sm {
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+.btn.pill {
+  border-radius: 999px;
+}
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+  margin: 0 0 0.35rem;
+}
+.field {
+  margin-bottom: 1rem;
+}
+.input,
+select.input,
+textarea.input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: 0.15s;
+}
+.input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.input.soft {
+  background: var(--soft);
+  border-color: transparent;
+}
+textarea.input {
+  resize: vertical;
+  min-height: 90px;
+}
+.hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.err {
+  background: var(--red-bg);
+  color: #991b1b;
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line-b);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.badge {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--soft);
+  color: var(--blue);
+}
+.badge.green {
+  background: var(--green-bg);
+  color: var(--green-d);
+}
+.badge.red {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid #fca5a5;
+}
+.badge.grey {
+  background: var(--grey-bg);
+  color: #4b5563;
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.stepper button {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: #dbe7ff;
+  color: var(--blue);
+}
+.stepper button.plus {
+  background: var(--blue);
+  color: #fff;
+}
+.stepper span {
+  min-width: 1.4rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 50;
+  overflow: auto;
+}
+.modal {
+  background: #fff;
+  border-radius: 22px;
+  padding: 1.6rem;
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow: auto;
+}
+.modal h2 {
+  margin-bottom: 1rem;
+}
+.modal .actions {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: flex-end;
+  margin-top: 1.2rem;
+}
+#toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 99;
+}
+.toast {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  padding: 0.8rem 1.1rem;
+  box-shadow: var(--shadow);
+  max-width: 340px;
+  animation: in 0.2s;
+}
+.toast.err {
+  background: #b91c1c;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.star-pick button {
+  background: none;
+  border: 0;
+  font-size: 2rem;
+  color: #d1d5db;
+  padding: 0 0.1rem;
+}
+.star-pick button.on {
+  color: #f59e0b;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 2.5rem 1rem;
+}
+.live {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--green-d);
+}
+.live::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}

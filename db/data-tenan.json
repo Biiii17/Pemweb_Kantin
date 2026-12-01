@@ -1,0 +1,41 @@
+{
+  "tenan": [
+    {
+      "nomor_lapak": 1,
+      "nama": "Tenant 1",
+      "deskripsi": "Nasi, mie, dan bakso",
+      "pemilik": "Pemilik Tenant 1",
+      "username": "tenant1",
+      "menu": [
+        { "nama": "Mie Goreng", "harga": 12000, "kategori": "Makanan" },
+        { "nama": "Nasi Ayam Geprek", "harga": 12000, "kategori": "Makanan", "deskripsi": "Nasi dengan ayam geprek, lalapan, dan sambal khas." },
+        { "nama": "Nasi Goreng", "harga": 12000, "kategori": "Makanan" },
+        { "nama": "Bakso", "harga": 15000, "kategori": "Makanan" }
+      ]
+    },
+    {
+      "nomor_lapak": 2,
+      "nama": "Tenant 2",
+      "deskripsi": "Es teh, es jeruk, air mineral",
+      "pemilik": "Pemilik Tenant 2",
+      "username": "tenant2",
+      "menu": [
+        { "nama": "Es Teh", "harga": 5000, "kategori": "Minuman" },
+        { "nama": "Es Jeruk", "harga": 7000, "kategori": "Minuman" },
+        { "nama": "Air Mineral", "harga": 4000, "kategori": "Minuman" }
+      ]
+    },
+    {
+      "nomor_lapak": 3,
+      "nama": "Tenant 3",
+      "deskripsi": "Roti bakar, kentang goreng, salad buah",
+      "pemilik": "Pemilik Tenant 3",
+      "username": "tenant3",
+      "menu": [
+        { "nama": "Roti Bakar", "harga": 10000, "kategori": "Camilan" },
+        { "nama": "Kentang Goreng", "harga": 10000, "kategori": "Camilan" },
+        { "nama": "Salad Buah", "harga": 13000, "kategori": "Camilan" }
+      ]
+    }
+  ]
+}

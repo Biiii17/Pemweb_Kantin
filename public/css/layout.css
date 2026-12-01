@@ -1,0 +1,93 @@
+/* LAYOUT — topbar, menu samping (sidebar), area utama. */
+.topbar {
+  height: 68px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  gap: 0.8rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.brand img {
+  width: 44px;
+  height: 44px;
+}
+.topbar .halo {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #c9d8f6;
+  color: var(--navy);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 0;
+  font-size: 0.85rem;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: calc(100vh - 68px);
+}
+.side {
+  background: var(--side);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 68px);
+  overflow: auto;
+}
+.side a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  position: relative;
+}
+.side a.on {
+  background: var(--blue);
+  color: #fff;
+}
+.side .cnt {
+  margin-left: auto;
+  background: var(--yellow);
+  color: var(--navy);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  padding: 0.1rem 0.5rem;
+}
+.main {
+  padding: 2rem 2.2rem;
+  min-width: 0;
+}
+.page-narrow {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+.center-card {
+  max-width: 560px;
+  margin: 2rem auto;
+}

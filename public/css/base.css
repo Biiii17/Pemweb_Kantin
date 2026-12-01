@@ -1,0 +1,93 @@
+/* BASE — warna (variabel :root), reset, tipografi dasar. Ubah warna tema di sini. */
+:root {
+  --blue: #2563eb;
+  --blue-d: #1d4ed8;
+  --navy: #1e3a8a;
+  --soft: #e8f0ff;
+  --side: #eef3ff;
+  --bg: #f8fafc;
+  --yellow: #f6e319;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --line-b: #dbe6fb;
+  --green: #16a34a;
+  --green-bg: #dcfce7;
+  --green-d: #166534;
+  --red: #dc2626;
+  --red-bg: #fee2e2;
+  --grey-bg: #d1d5db;
+  --r: 16px;
+  --shadow: 0 2px 12px rgba(30, 58, 138, 0.08);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+  min-height: 100vh;
+}
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.muted {
+  color: var(--muted);
+}
+.sub {
+  color: #8a9bc4;
+  margin: 0.2rem 0 1.4rem;
+}
+.hidden {
+  display: none !important;
+}
+.row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.spacer {
+  flex: 1;
+}
