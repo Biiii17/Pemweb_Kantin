@@ -76,9 +76,12 @@ export function pasangShell(path) {
   }
 
   const aktif = menuAktif(path);
+  const menuAktifHref = MENU[peran]
+    .filter(([href]) => aktif === href || aktif.startsWith(`${href}/`))
+    .reduce((terpilih, [href]) => (href.length > (terpilih?.length || 0) ? href : terpilih), null);
   app.querySelectorAll('.side a').forEach((a) => {
     const h = a.dataset.h;
-    a.classList.toggle('on', h === aktif || (h.length > 7 && aktif.startsWith(h + '/')));
+    a.classList.toggle('on', h === menuAktifHref);
   });
   segarkanBadge();
   return document.getElementById('main');
