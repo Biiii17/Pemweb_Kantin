@@ -45,6 +45,7 @@ app.use(
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/api/auth', require('./src/routes/auth'));
+app.get('/api/foto/:id', require('./src/middleware/upload').sajiFoto);
 app.get('/api/events', wajibLogin, langgan);
 app.use('/api/penjual', require('./src/routes/penjual'));
 app.use('/api/admin', require('./src/routes/admin'));
